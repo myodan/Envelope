@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+- Fixed missing address labels, confirm buttons and autocomplete suggestions when using Modern UI.
+
 ## 0.8.2 - 2026-11-09
 [This version can be skipped if you don't experience any issues]
 - Added a safeguard to fix a rare crash when transitioning a courier bat to background

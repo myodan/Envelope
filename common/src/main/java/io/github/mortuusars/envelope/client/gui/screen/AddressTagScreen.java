@@ -13,6 +13,7 @@ import io.github.mortuusars.envelope.network.packet.serverbound.ServerboundAddre
 import io.github.mortuusars.envelope.world.mail.address.type.BlockAddress;
 import io.github.mortuusars.mortaar.client.gui.Sprites;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.*;
 import net.minecraft.client.gui.screens.Screen;
@@ -67,7 +68,7 @@ public class AddressTagScreen extends Screen {
         titleLabelX = leftPos + 12;
         titleLabelY = topPos + 6;
 
-        addressBox = new EditBox(font, leftPos + 26, topPos + 21, 125, 9, Component.empty());
+        addressBox = new AddressEditBox(font, leftPos + 26, topPos + 21);
         addressBox.setValue(getInitialAddressValue());
         addressBox.setMaxLength(BlockAddress.MAX_LENGTH);
         addressBox.setTextColor(Colors.WHITE);
@@ -315,5 +316,22 @@ public class AddressTagScreen extends Screen {
     protected boolean isHovering(int x, int y, int width, int height, int mouseX, int mouseY) {
         return mouseX >= leftPos + x && mouseX < leftPos + x + width
               && mouseY >= topPos + y && mouseY < topPos + y + height;
+    }
+
+    private static final class AddressEditBox extends EditBox {
+        private AddressEditBox(Font font, int x, int y) {
+            super(font, x, y, 125, 9, Component.empty());
+        }
+
+        @Override
+        public void renderWidget(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
+            // Clip inline suggestions even when a mod returns early from EditBox.renderWidget.
+            guiGraphics.enableScissor(getX() - 1, getY(), getX() + getWidth() + 1, getY() + getHeight());
+            try {
+                super.renderWidget(guiGraphics, mouseX, mouseY, partialTick);
+            } finally {
+                guiGraphics.disableScissor();
+            }
+        }
     }
 }
